@@ -144,9 +144,23 @@
   </section>
 
   <section class="wrap section grid cols-2 align-middle reveal" id="kontakt" data-spy="kontakt">
-    <div>
+    <div class="contact-col">
       <h2 data-i18n="contact"></h2>
-      <p><strong>Bosniakischer Kulturverein Amstetten</strong><br><span data-address></span><br><a data-email-link data-email-text href="mailto:bosn.kulturvereinamstetten@gmail.com">bosn.kulturvereinamstetten@gmail.com</a></p>
+      <p class="contact-org">Bosniakischer Kulturverein Amstetten</p>
+      <div class="contact-list">
+        <div class="contact-row">
+          <span class="social-ico" data-ico="pin" aria-hidden="true"></span>
+          <div class="social-meta">
+            <strong data-address>Schloß Hubertus 1, 3300 Haag Dorf</strong>
+            <span>Österreich</span>
+          </div>
+        </div>
+        <a class="social-link" data-brand="mail" data-email-link href="mailto:bosn.kulturvereinamstetten@gmail.com">
+          <span class="social-ico" data-ico="mail" aria-hidden="true"></span>
+          <span class="social-meta"><strong data-email-text>bosn.kulturvereinamstetten@gmail.com</strong><span>E-Mail</span></span>
+          <span class="social-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
       <div class="social-links">
         <a class="social-link" data-brand="fb" href="https://www.facebook.com/p/Bosniakischer-Kulturverein-Amstetten-100015793096504/?locale=de_DE" target="_blank" rel="noopener noreferrer">
           <span class="social-ico" data-ico="fb" aria-hidden="true"></span>
@@ -165,7 +179,7 @@
         </a>
       </div>
     </div>
-    <div class="map" data-map><button class="btn" type="button" data-i18n="loadMap"></button></div>
+    <div class="map" data-map><button class="btn" data-ico="pin" type="button" data-i18n="loadMap"></button></div>
   </section>
 </main>
 

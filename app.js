@@ -490,7 +490,7 @@ document.fonts?.ready.then(() => moveLine(true));
 /* Einheitlicher Klick-Effekt für alle Buttons */
 document.addEventListener("pointerdown", e => {
   const b = e.target.closest("button, .btn");
-  if (!b) return;
+  if (!b || b.classList.contains("nav-toggle")) return;
   const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, w = document.createElement("span");
   w.className = "ripple";
   w.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
