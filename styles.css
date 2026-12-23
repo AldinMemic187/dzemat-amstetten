@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap");
 :root{--bg:#F8F7F4;--white:#fff;--ink:#171717;--text:#52525B;--blue:#162A4C;--gold:#B8924A;--gold-text:#7A5E24;--line:rgba(0,0,0,.08);--serif:Lora,Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--gap:clamp(56px,9vw,112px)}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.1;margin:0 0 .5em}
 h1{font-size:clamp(2.1rem,7.2vw,5rem)}
@@ -9,7 +9,7 @@ h2{font-size:clamp(1.75rem,4.5vw,3rem)}
 h3{font-size:1.6rem}
 p{margin:0 0 1rem;max-width:65ch}
 a{color:var(--blue);text-underline-offset:3px}
-a,button,.btn{touch-action:manipulation}
+a,button,.btn,button *,a *{touch-action:manipulation}
 img,svg{max-width:100%}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
