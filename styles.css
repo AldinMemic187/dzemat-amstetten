@@ -2,10 +2,10 @@
 :root{--bg:#F8F7F4;--white:#fff;--ink:#171717;--text:#52525B;--blue:#162A4C;--gold:#B8924A;--gold-text:#7A5E24;--line:rgba(0,0,0,.08);--serif:Lora,Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--gap:clamp(56px,9vw,112px)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.1;margin:0 0 .5em}
-h1{font-size:clamp(2.6rem,7vw,5rem)}
-h2{font-size:clamp(2rem,4.5vw,3rem)}
+h1{font-size:clamp(2.1rem,7.2vw,5rem)}
+h2{font-size:clamp(1.75rem,4.5vw,3rem)}
 h3{font-size:1.6rem}
 p{margin:0 0 1rem;max-width:65ch}
 a{color:var(--blue);text-underline-offset:3px}
@@ -356,7 +356,7 @@ input[type=checkbox]{display:inline;width:auto;margin-right:8px}
 .account dt{font-size:.85rem;color:#e3bd6c}
 .account dd{margin:0 0 12px;color:#fff}
 .iban-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
-.account .iban{font-size:clamp(.92rem,2.2vw,1.32rem);font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.account .iban{font-size:clamp(.76rem,3.4vw,1.32rem);font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
 .btn.iban-copy{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff}
 .btn.iban-copy:hover{background:rgba(255,255,255,.26);border-color:#fff;color:#fff}
 .btn.iban-copy[data-copied="true"]::before{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E")}
@@ -451,3 +451,54 @@ body.tv-page{min-height:100dvh;height:100dvh;background:var(--white);display:gri
 .tv-stage .sky-times li:not(.current):not(.upnext){opacity:.48}
 .tv-stage .sky-times li.current{box-shadow:0 10px 20px -8px rgba(22,42,76,.6),0 0 0 3px rgba(227,189,108,.18);animation:tv-breathe 3.6s ease-in-out infinite}
 @keyframes tv-breathe{0%,100%{box-shadow:0 10px 20px -8px rgba(22,42,76,.6),0 0 0 3px rgba(227,189,108,.18)}50%{box-shadow:0 10px 20px -8px rgba(22,42,76,.6),0 0 0 4px #e3bd6c}}
+
+/* Mobile Feinanpassung */
+@media(max-width:759px){
+  .tv-stage .sky-head{padding:8px 10px}
+  .tv-stage .sky-now{flex-direction:column;gap:4px}
+  .tv-stage .sky-clock,.tv-stage .sky-next{flex-direction:column;gap:6px;padding-inline:4px}
+  .tv-stage .sky-date,.tv-stage .sky-nextname{padding:0 0 6px;border-right:0;border-bottom:1px solid rgba(227,189,108,.45)}
+  .tv-stage .sky-times{grid-template-columns:repeat(3,1fr);padding:8px 10px;gap:8px}
+  .tv-stage .sky-times b{font-size:clamp(1.4rem,4.8vw,2.2rem)}
+  .tv-stage .sky-times .nm{font-size:.82rem}
+  .tv-stage .sky-times .ar{font-size:1.05rem}
+  .tv-stage .sky-times .icon{width:34px;height:34px}
+}
+@media(max-width:599px){
+  .wrap{width:min(1200px,100% - 28px)}
+  .section{padding-block:42px}
+  .hero{gap:24px;padding-block:36px 42px}
+  .arch{max-width:280px}
+  .actions{margin-top:20px;gap:10px}
+  .actions .btn{flex:1 1 auto;padding:12px 16px;font-size:.9rem}
+  .sky{border-radius:14px}
+  .sky-times{padding:10px 8px;gap:6px}
+  .sky-times li{padding:10px 4px 8px}
+  .sky-times .icon{width:40px;height:40px}
+  .sky-times b{font-size:1.25rem}
+  .act-diagram{gap:18px}
+  .act-icon-wrap{width:76px;height:76px}
+  .act-icon{width:42px;height:42px}
+  .act-card{padding:16px}
+  .act-card h3{font-size:1.18rem}
+  .build-head,.build-list{padding:14px 16px}
+  .build-row{flex-wrap:wrap;gap:4px 10px}
+  .map,.map iframe{min-height:280px;height:280px}
+  .social-links{max-width:100%}
+  .account{padding:18px 16px;gap:20px;border-radius:18px}
+  .btn.iban-copy{width:36px;height:36px;min-height:36px}
+  .qr{width:190px;padding:12px}
+  .qr img{margin-top:34px}
+  .month{padding-block:32px 48px}
+  .month-today{padding:16px;margin:18px 0}
+  .month-today dd{font-size:1.25rem}
+  .root-path{padding:4px 0 4px 28px;gap:20px}
+  .root-dot{left:-25px;top:20px}
+  .root-item:last-child::after{left:-21px;top:26px}
+  .root-card{padding:16px 18px}
+  .root-year{font-size:1.45rem}
+  .footer{padding-block:40px}
+}
+@media(max-width:419px){
+  .tv-stage .sky-times{grid-template-columns:repeat(2,1fr)}
+}
