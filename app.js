@@ -20,8 +20,9 @@ const flags = flag("de","Deutsch",'<path fill="#000" d="M0 0h60v40H0z"/><path fi
   + flag("en","English",'<path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/>');
 if ($("#site-header")) $("#site-header").innerHTML = `<div class="wrap bar"><a class="logo" href="index.html"><span class="logo-img"><img src="image-dzemat.png" alt="" onerror="this.remove()"></span><span class="logo-text"><strong>Džemat Amstetten</strong><span>Bosniakischer Kulturverein</span></span></a>
   <nav class="nav" id="nav" aria-label="Hauptnavigation">${pages.map(link).join("")}</nav>
-  <div class="langs"><button type="button" class="lang-toggle" aria-expanded="false" aria-controls="lang-menu" aria-label="Sprache / Jezik / Language"></button>
-  <div class="lang-menu" id="lang-menu" hidden>${flags}</div></div></div>`;
+  <div class="bar-tools"><div class="langs"><button type="button" class="lang-toggle" aria-expanded="false" aria-controls="lang-menu" aria-label="Sprache / Jezik / Language"></button>
+  <div class="lang-menu" id="lang-menu" hidden>${flags}</div></div>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menü"><span></span><span></span><span></span></button></div></div>`;
 if ($("#site-footer")) $("#site-footer").innerHTML = `<div class="wrap grid"><div><p><strong>Bosniakischer Kulturverein Amstetten</strong><br>Džemat Amstetten<br>${D.address}</p></div>
   <div class="footer-meta"><a class="footer-legal" href="impressum-datenschutz.html" data-i18n="legal"></a></div></div>
   <div class="wrap"><p class="note" data-source></p></div>`;
@@ -449,14 +450,26 @@ function spy() {
     ? a.setAttribute("aria-current", active === page ? "page" : "location") : a.removeAttribute("aria-current"));
   moveLine();
 }
+const navToggle = $("#nav-toggle");
+const closeNav = () => { nav?.classList.remove("open"); navToggle?.setAttribute("aria-expanded", "false"); };
+navToggle?.addEventListener("click", () => {
+  const open = !nav.classList.contains("open");
+  nav.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", open);
+});
+document.addEventListener("click", e => { if (nav?.classList.contains("open") && !e.target.closest("#site-header")) closeNav(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && nav?.classList.contains("open")) { closeNav(); navToggle?.focus(); } });
 $(".logo")?.addEventListener("click", e => {
+  closeNav();
   if (!spies.length) return;
   e.preventDefault();
   scrollTo({ top:0, behavior:"smooth" });
 });
 nav?.addEventListener("click", e => {
   const a = e.target.closest("a[data-nav]");
-  if (!a || !spies.length) return;
+  if (!a) return;
+  closeNav();
+  if (!spies.length) return;
   const target = $(`[data-spy="${a.dataset.nav}"]`);
   if (!target) return;
   e.preventDefault();
