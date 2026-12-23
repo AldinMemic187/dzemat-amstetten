@@ -9,6 +9,7 @@ h2{font-size:clamp(1.75rem,4.5vw,3rem)}
 h3{font-size:1.6rem}
 p{margin:0 0 1rem;max-width:65ch}
 a{color:var(--blue);text-underline-offset:3px}
+a,button,.btn{touch-action:manipulation}
 img,svg{max-width:100%}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
